@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axis - Gestión de stock e inventario</title>
+  <meta name="description" content="Axis es una aplicación web para gestionar el stock y las operaciones de inventario de una organización: artículos, ubicaciones, existencias, recepciones, traslados y despachos.">
+  <link rel="icon" type="image/x-icon" href="pvtec.ico">
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      color: #1e293b;
+      background: #f8fafc;
+    }
+    header.hero {
+      background: #0f172a;
+      color: #f1f5f9;
+      padding: 48px 16px 56px;
+      text-align: center;
+    }
+    header.hero img { max-width: 260px; width: 70%; height: auto; }
+    header.hero h1 { margin: 16px 0 8px; font-size: 2rem; }
+    header.hero p { max-width: 640px; margin: 0 auto 24px; color: #cbd5e1; font-size: 1.1rem; }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 6px;
+      background: #06b6d4;
+      color: #0f172a;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn:hover { background: #22d3ee; }
+    main { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; }
+    section { margin-top: 32px; }
+    h2 { font-size: 1.4rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    ul.features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    ul.features li { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; }
+    ul.features strong { display: block; margin-bottom: 2px; }
+    a { color: #0891b2; }
+    footer { border-top: 1px solid #e2e8f0; padding: 24px 16px; text-align: center; font-size: 0.9rem; color: #64748b; }
+    footer a { margin: 0 8px; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e2e8f0; background: #0b1220; }
+      h2, footer { border-color: #334155; }
+      ul.features li { background: #1e293b; border-color: #334155; }
+      footer { color: #94a3b8; }
+    }
+  </style>
+  <style>body > :not(main):not(header):not(footer) { display: none !important; }</style>
+  <!-- <script>
+    // Quita lo que el hosting gratuito inserta en el body (todo lo que no sea main/header/footer).
+    (function () {
+      var keep = { MAIN: 1, HEADER: 1, FOOTER: 1 };
+      function clean() {
+        var body = document.body;
+        if (!body) return;
+        Array.prototype.slice.call(body.childNodes).forEach(function (node) {
+          if (node.nodeType === 1 && keep[node.tagName]) return;
+          body.removeChild(node);
+        });
+      }
+      function start() {
+        clean();
+        new MutationObserver(clean).observe(document.body, { childList: true });
+        window.addEventListener('load', clean);
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+      else start();
+    })();
+  </script> -->
+</head>
+<body>
+  <header class="hero">
+    <img src="pvtec_logo.png" alt="Axis">
+    <h1>Axis</h1>
+    <p>
+      Aplicación web para gestionar el stock y las operaciones de inventario de tu organización,
+      con control de acceso por usuario, rol y permiso.
+    </p>
+    <a class="btn" href="https://axis.somee.com/Demo/">Ingresar a la aplicación</a>
+  </header>
+
+  <main>
+    <section>
+      <h2>Qué es Axis</h2>
+      <p>
+        Axis es una aplicación web de gestión de stock multinivel. Permite a una organización saber qué
+        artículos tiene, en qué ubicación y en qué cantidad, y registrar cada movimiento que los afecta, desde
+        que llegan de un proveedor hasta que se entregan a un cliente.
+      </p>
+      <p>
+        Está pensada para equipos de depósito, compras y administración que necesitan trazabilidad de sus
+        existencias y un registro claro de quién hizo cada cambio.
+      </p>
+    </section>
+
+    <section>
+      <h2>Qué podés hacer con Axis</h2>
+      <ul class="features">
+        <li><strong>Catálogos</strong>Artículos, categorías, unidades de medida, empaques, códigos de barras, proveedores y clientes.</li>
+        <li><strong>Ubicaciones</strong>Depósitos y sus niveles (pasillos, estanterías, posiciones), silos y tanques, en forma de árbol.</li>
+        <li><strong>Existencias</strong>Consulta de stock por artículo, lote, vencimiento y ubicación, con aviso de stock bajo el mínimo.</li>
+        <li><strong>Operaciones</strong>Recepción, traslado, despacho, devolución, consumo y consolidación o desconsolidación de contenedores.</li>
+        <li><strong>Solicitudes</strong>Solicitudes de compra y de despacho, con seguimiento de su estado y de las operaciones vinculadas.</li>
+        <li><strong>Trazabilidad</strong>Historial de movimientos (kardex), recibos y remitos imprimibles, y registro de auditoría de cambios.</li>
+        <li><strong>Usuarios y permisos</strong>Alta de usuarios, roles y permisos por función, para que cada persona vea solo lo que le corresponde.</li>
+        <li><strong>Notificaciones</strong>Avisos dentro de la aplicación para usuarios, roles o toda la organización.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Cómo ingresar</h2>
+      <p>
+        El acceso a Axis es solo para usuarios habilitados por el administrador de su organización. Podés ingresar
+        con usuario y contraseña o con tu cuenta de Google. Una cuenta nueva puede quedar pendiente hasta que un
+        administrador la habilite.
+      </p>
+    </section>
+
+    <section>
+      <h2>Ingreso con Google y tus datos</h2>
+      <p>
+        Si elegís ingresar con Google, Axis usa tu cuenta de Google solamente para identificarte. Accede a tu
+        dirección de correo, tu nombre y apellido, tu foto de perfil y el identificador de tu cuenta, con los
+        alcances básicos de inicio de sesión (<code>openid</code>, <code>email</code> y <code>profile</code>).
+        No accede a tu Gmail, tus contactos, tu calendario ni tus archivos, y no realiza acciones en tu nombre
+        dentro de tu cuenta de Google.
+      </p>
+      <p>
+        Podés ver el detalle de cómo se usan, protegen y eliminan tus datos en la
+        <a href="./condiciones/politica-de-privacidad.html">Política de Privacidad</a> y en las
+        <a href="./condiciones/condiciones-del-servicio.html">Condiciones del Servicio</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="./condiciones/politica-de-privacidad.html">Política de Privacidad</a>
+      <a href="./condiciones/condiciones-del-servicio.html">Condiciones del Servicio</a>
+      <a href="https://axis.somee.com/Demo/">Ingresar</a>
+    </p>
+    <p>
+      Axis &middot; Desarrollado por <strong>PV Tec</strong>
+      &middot; Contacto: <strong>axis.pvtec@gmail.com</strong>
+    </p>
+  </footer>
+</body>
+</html>
